@@ -1,65 +1,74 @@
-import Image from "next/image";
+import Link from 'next/link';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans flex flex-col">
+      
+      {/* Header */}
+      <header className="flex justify-between items-center px-8 py-5 bg-white shadow-sm sticky top-0 z-50">
+        <Link href="/" className="flex items-center gap-2 text-blue-600 font-medium transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+          <span>דף הבית</span>
+        </Link>
+        
+        <div className="text-2xl font-black text-slate-800 tracking-tight text-center flex-grow">
+          Avraham<span className="text-blue-600">.</span>Portfolio
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
+        
+        {/* דיב ריק כדי לשמור על הלוגו באמצע */}
+        <div className="w-20 hidden md:block"></div>
+      </header>
+
+      {/* Hero Section */}
+      <main className="flex-grow flex flex-col items-center justify-center text-center px-6 py-12 md:py-20 bg-gradient-to-b from-white to-blue-50/30">
+        
+        {/* תמונת פרופיל */}
+        <div className="w-40 h-40 md:w-48 md:h-48 mb-8 rounded-full overflow-hidden shadow-2xl border-4 border-white bg-slate-100 flex items-center justify-center transition-transform hover:scale-105 duration-300">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img 
+            src="/profile.jpg" 
+            alt="אברהם מועלם" 
+            className="w-full h-full object-cover"
+          />
+        </div>
+
+        <h1 className="text-6xl md:text-7xl font-black text-slate-900 mb-4 tracking-tight">
+          אברהם מועלם
+        </h1>
+        <h2 className="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 mb-8 pb-2">
+          איש דאטה ו-BI | בונה תהליכים ויוצר סדר
+        </h2>
+        <p className="text-lg md:text-xl text-slate-500 max-w-3xl leading-relaxed mb-12">
+          החיים לימדו אותי לקחת אחריות מגיל צעיר מאוד. מתוך המציאות הזו צמחתי להיות מנהל, יזם ואיש של תהליכים. השילוב בין הניסיון המעשי שצברתי בניהול ורכש, לבין הידע האנליטי בהנדסת תעשייה וניהול, נותן לי יתרון משמעותי: אני מבין את העסק מקצה לקצה. אני מחפש את האתגר הבא בעולמות ה-BI, מקום שבו אוכל להשקיע את הנאמנות והדרייב שלי כדי להפוך נתונים מבולגנים לתובנות חדות שמשנות את השורה התחתונה.
+        </p>
+        
+        {/* אזור הכפתורים */}
+        <div className="flex flex-col items-center gap-4 w-full px-4">
+          
+          <Link href="/projects" className="bg-blue-600 text-white w-full sm:w-72 justify-center px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 flex items-center gap-3">
+            <span>לפרויקטים שלי</span>
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 rotate-180" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 1.414L10.586 9H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clipRule="evenodd" /></svg>
+          </Link>
+
+          <a href="/Avraham_Moalem_CV.pdf" target="_blank" rel="noopener noreferrer" className="bg-blue-600 text-white w-full sm:w-72 justify-center px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 flex items-center gap-3">
+            <span>הורדת קורות חיים</span>
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          
         </div>
       </main>
+
+      {/* Footer */}
+      <footer className="w-full bg-white border-t border-slate-100 py-8 px-10 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm mt-auto">
+        <div className="mb-4 md:mb-0 text-center md:text-right">
+          <p className="font-bold text-slate-800 mb-1">מייסד ומפתח: אברהם מועלם</p>
+          <p dir="ltr" className="text-right">052-6788859 | avram885@gmail.com</p>
+        </div>
+        <div className="text-center md:text-left">
+          <p>© 2026 כל הזכויות שמורות - Avraham Portfolio</p>
+        </div>
+      </footer>
+      
     </div>
   );
 }
